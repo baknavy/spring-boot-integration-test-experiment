@@ -1,4 +1,4 @@
-package me.baknavy.integrationtestexp.entity.user
+package me.baknavy.integrationtestexp.persistence.entity
 
 class User(
     val name: String,
