@@ -22,13 +22,20 @@ class UserService(
         return userMapper.createUser(user)
     }
 
+//    @Async
+//    fun asyncRegister(
+//        user: User
+//    ): CompletableFuture<Long> {
+//        println("2thread = ${Thread.currentThread().name}")
+//        return CompletableFuture.supplyAsync {
+//            println("3thread = ${Thread.currentThread().name}")
+//            userMapper.createUser(user)
+//        }
+//    }
+
     @Async
-    fun asyncRegister(
-        user: User
-    ): CompletableFuture<Long> {
-        return CompletableFuture.supplyAsync {
-            userMapper.createUser(user)
-        }
+    fun asyncRegister(user: User): CompletableFuture<Long> {
+        return CompletableFuture.completedFuture(register(user))
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
